@@ -1,0 +1,21 @@
+name: research-jenkins
+
+services:
+  jenkins:
+    build: .
+    container_name: research-jenkins
+    # 컨테이너 안의 docker CLI가 마운트한 호스트 docker.sock에 접근하려면 root가 필요하다.
+    user: root
+    ports:
+      - "9090:8080" # Jenkins 화면 (브라우저: http://localhost:9090)
+      - "50000:50000" # 에이전트 통신 포트
+    volumes:
+      - jenkins_home:/var/jenkins_home
+      - /var/run/docker.sock:/var/run/docker.sock
+    extra_hosts:
+      # 헬스 체크가 배포된 화면(호스트 포트)에 접근할 수 있도록
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+
+volumes:
+  jenkins_home:

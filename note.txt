@@ -1,0 +1,3 @@
+
+jenkins/ 와 Jenkinsfile 만들기
+github 과 연동할 예정
