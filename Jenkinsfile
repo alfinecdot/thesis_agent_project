@@ -17,7 +17,8 @@ pipeline {
   stages {
     stage('환경 파일 준비') {
       steps {
-        withCredentials([file(credentialsId: 'research-backend-env', variable: 'SECRET_ENV')]) {
+        withCredentials([file(credentialsId: 'alfinecdot_thethis_secret
+', variable: 'SECRET_ENV')]) {
           sh 'cp "$SECRET_ENV" .env'
         }
       }
